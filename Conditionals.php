@@ -1,0 +1,105 @@
+<?php
+// Deklarasi variabel agar tidak muncul warning
+$condition = 10;
+$condition2 = 5;
+$isActive = true;
+$name = null;
+$isValid = false;
+$user = null;
+$color = 'red';
+
+// If / elseif / else
+if ($condition == 10) {
+    echo 'condition 10';
+} elseif ($condition == 5) {
+    echo 'condition 5';
+} else {
+    echo 'all other conditions';
+}
+
+// And condition = &&
+if ($condition === 10 && $condition2 === 5) {
+    echo '10 and 5';
+}
+
+// Or condition = ||
+if ($condition === 10 || $condition2 === 5) {
+    echo '10 or 5';
+}
+
+// One line 
+if ($isActive) {
+    // return true; // Hindari return di luar fungsi
+    echo 'Active';
+}
+
+// Null check
+if (is_null($name)) {
+    // Lakukan Sesuatu
+    echo 'Name is null';
+}
+
+//Comparaison operation
+//== // equal no type check
+//=== // equal with type check
+//!= //not equal
+//|| //or
+//&& //and
+//> //greater than
+//< //less than
+
+// Ternary operator (true : false)
+echo $isValid ? 'user valid' : 'user not valid';
+
+//Null Coalesce Operator
+echo $name ?? 'Mike';  //output 'Mike' if $name is null
+
+//Null Coalesce Assignment
+$name ??= 'Mike';
+
+// Null Safe Operator (PHP 8) will return null if one ? is null
+echo $user?->profile?->activate();
+
+// Null Safe + Null Coalesce (if null will return 'No user profile')
+echo $user?->profile?->activate() ?? 'Not applicable';
+
+//Spaceship operator return -1 0 1
+$names = ['Mike', 'Paul', 'John'];
+usort($names, function($a, $b) {
+    return $a <=> $b;
+});
+// ['John', 'Mike', 'Paul']
+
+// Return false when convert as boolean
+// Berikut nilai yang dianggap false jika dikonversi ke boolean di PHP:
+$falseValues = [false, 0, 0.0, null, '0', '', []];
+foreach ($falseValues as $val) {
+    echo (bool)$val ? 'true' : 'false';
+    echo "\n";
+}
+
+// Compare same variable with multiple values
+switch ($color) {
+    case 'red':
+        echo 'The color is red';
+        break;
+    case 'yellow':
+        echo 'The color is yellow';
+        break;
+    case 'blue':
+        echo 'The color is blue';
+        break;
+    default:
+        echo 'The color is unknown';
+}
+
+// Match Expression (PHP 8)
+$type = match($color) {
+    'red' => 'danger',
+    'yellow', 'orange' => 'warning',
+    'green' => 'success',
+    default => 'Unknown'
+};
+
+// Check if variable declare
+isset($color);  // true
